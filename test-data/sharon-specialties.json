@@ -1,0 +1,42 @@
+[
+  {
+    "id": 9001,
+    "name": "anesthesia"
+  },
+  {
+    "id": 9002,
+    "name": "behavior"
+  },
+  {
+    "id": 9003,
+    "name": "cardiology"
+  },
+  {
+    "id": 9004,
+    "name": "dermatology"
+  },
+  {
+    "id": 9005,
+    "name": "emergency"
+  },
+  {
+    "id": 9006,
+    "name": "neurology"
+  },
+  {
+    "id": 9007,
+    "name": "nutrition"
+  },
+  {
+    "id": 9008,
+    "name": "oncology"
+  },
+  {
+    "id": 9009,
+    "name": "ophthalmology"
+  },
+  {
+    "id": 9010,
+    "name": "zoological medicine"
+  }
+]
