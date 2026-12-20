@@ -1,0 +1,99 @@
+[
+  {
+    "firstName": "Helga",
+    "lastName": "Whitfield",
+    "address": "47 Orchard Lane",
+    "city": "Fairview",
+    "telephone": "6085550147",
+    "id": 101,
+    "pets": [
+      {
+        "name": "Sophie",
+        "birthDate": "2021-04-12",
+        "type": {
+          "name": "dog",
+          "id": 2
+        },
+        "id": 901,
+        "ownerId": 101,
+        "visits": []
+      },
+      {
+        "name": "Max",
+        "birthDate": "2020-04-12",
+        "type": {
+          "name": "cat",
+          "id": 1
+        },
+        "id": 902,
+        "ownerId": 101,
+        "visits": []
+      }
+    ]
+  },
+  {
+    "firstName": "Ian",
+    "lastName": "Holloway",
+    "address": "9 Birch Street",
+    "city": "Lakeside",
+    "telephone": "6085550298",
+    "id": 102,
+    "pets": [
+      {
+        "name": "Kain",
+        "birthDate": "2019-04-12",
+        "type": {
+          "name": "dog",
+          "id": 6
+        },
+        "id": 903,
+        "ownerId": 102,
+        "visits": []
+      },
+      {
+        "name": "Maxine",
+        "birthDate": "2018-04-12",
+        "type": {
+          "name": "dog",
+          "id": 6
+        },
+        "id": 904,
+        "ownerId": 102,
+        "visits": []
+      },
+      {
+        "name": "Sparky",
+        "birthDate": "2017-04-12",
+        "type": {
+          "name": "cat",
+          "id": 6
+        },
+        "id": 905,
+        "ownerId": 102,
+        "visits": []
+      },
+      {
+        "name": "Bushy",
+        "birthDate": "2016-04-12",
+        "type": {
+          "name": "cat",
+          "id": 6
+        },
+        "id": 906,
+        "ownerId": 102,
+        "visits": []
+      },
+      {
+        "name": "Puma",
+        "birthDate": "2015-04-12",
+        "type": {
+          "name": "cat",
+          "id": 6
+        },
+        "id": 907,
+        "ownerId": 102,
+        "visits": []
+      }
+    ]
+  }
+]
