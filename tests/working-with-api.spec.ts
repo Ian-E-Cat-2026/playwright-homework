@@ -13,25 +13,20 @@ test('mocking API request', async ({ page }) => {
   const helgaOwner = owners[0]
   const ianOwner = owners[1]
   const helgaDetails = [`${helgaOwner.firstName} ${helgaOwner.lastName}`, helgaOwner.address, helgaOwner.city, helgaOwner.telephone]
-  const ownerNameLinks = page.getByRole('table').getByRole('link')
   const helgaOwnersPageRow = page.getByRole('row', { name: `${helgaOwner.firstName} ${helgaOwner.lastName}` })
   const ianOwnersPageRow = page.getByRole('row', { name: `${ianOwner.firstName} ${ianOwner.lastName}` })
-  const helgaOwnersPagePetRows = helgaOwnersPageRow.getByRole('row')
-  const ianOwnersPagePetRows = ianOwnersPageRow.getByRole('row')
-  const ownerInformationTable = page.locator('app-owner-detail').getByRole('table').first()
-  const ownerInformationPetNames = page.locator('app-pet-list dt:text-is("Name") + dd')
-  const sophieVisitRows = page.locator('app-pet-list', { hasText: helgaOwner.pets[0].name }).locator('app-visit-list').getByRole('row').filter({ has: page.getByRole('cell') })
+  const sophieVisitRows = page.locator('app-pet-list', { hasText: helgaOwner.pets[0].name }).locator('app-visit-list table > tr')
 
   await page.goto('/')
   await page.getByRole('navigation').getByRole('button', { name: 'Owners' }).click()
   await page.getByRole('navigation').getByRole('link', { name: 'Search' }).click()
-  await expect(ownerNameLinks).toHaveCount(2)
+  await expect(page.locator('.ownerFullName')).toHaveCount(2)
 
-  await expect(helgaOwnersPagePetRows).toHaveCount(2)
+  await expect(helgaOwnersPageRow.getByRole('row')).toHaveCount(2)
   for (const pet of helgaOwner.pets) {
     await expect(helgaOwnersPageRow.getByRole('cell').last()).toContainText(pet.name)
   }
-  await expect(ianOwnersPagePetRows).toHaveCount(5)
+  await expect(ianOwnersPageRow.getByRole('row')).toHaveCount(5)
   for (const pet of ianOwner.pets) {
     await expect(ianOwnersPageRow.getByRole('cell').last()).toContainText(pet.name)
   }
@@ -41,11 +36,8 @@ test('mocking API request', async ({ page }) => {
 
   await helgaOwnersPageRow.getByRole('link').click()
   await expect(page.getByRole('heading', { name: 'Owner Information' })).toBeVisible()
-  await expect(ownerInformationTable.getByRole('cell')).toHaveText(helgaDetails)
+  await expect(page.locator('app-owner-detail').getByRole('table').first().getByRole('cell')).toHaveText(helgaDetails)
 
-  await expect(ownerInformationPetNames).toHaveCount(2)
-  for (const pet of helgaOwner.pets) {
-    await expect(ownerInformationPetNames.filter({ hasText: pet.name })).toHaveText(pet.name)
-  }
+  await expect(page.locator('app-pet-list dt:text-is("Name") + dd')).toHaveText(helgaOwner.pets.map(pet => pet.name))
   await expect(sophieVisitRows).toHaveCount(10)
 })
