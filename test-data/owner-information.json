@@ -1,0 +1,93 @@
+{
+  "firstName": "Helga",
+  "lastName": "Whitfield",
+  "address": "47 Orchard Lane",
+  "city": "Fairview",
+  "telephone": "6085550147",
+  "id": 101,
+  "pets": [
+    {
+      "name": "Sophie",
+      "birthDate": "2021-04-12",
+      "type": {
+        "name": "dog",
+        "id": 2
+      },
+      "id": 901,
+      "ownerId": 101,
+      "visits": [
+        {
+          "date": "2025-10-15",
+          "description": "annual checkup",
+          "id": 1001,
+          "petId": 901
+        },
+        {
+          "date": "2025-09-15",
+          "description": "rabies shot",
+          "id": 1002,
+          "petId": 901
+        },
+        {
+          "date": "2025-08-15",
+          "description": "dental cleaning",
+          "id": 1003,
+          "petId": 901
+        },
+        {
+          "date": "2025-07-15",
+          "description": "vaccination",
+          "id": 1004,
+          "petId": 901
+        },
+        {
+          "date": "2025-06-15",
+          "description": "ear infection",
+          "id": 1005,
+          "petId": 901
+        },
+        {
+          "date": "2025-05-15",
+          "description": "nail trim",
+          "id": 1006,
+          "petId": 901
+        },
+        {
+          "date": "2025-04-15",
+          "description": "blood test",
+          "id": 1007,
+          "petId": 901
+        },
+        {
+          "date": "2025-03-15",
+          "description": "x-ray",
+          "id": 1008,
+          "petId": 901
+        },
+        {
+          "date": "2025-02-15",
+          "description": "allergy check",
+          "id": 1009,
+          "petId": 901
+        },
+        {
+          "date": "2025-01-15",
+          "description": "weight check",
+          "id": 1010,
+          "petId": 901
+        }
+      ]
+    },
+    {
+      "name": "Max",
+      "birthDate": "2020-04-12",
+      "type": {
+        "name": "cat",
+        "id": 1
+      },
+      "id": 902,
+      "ownerId": 101,
+      "visits": []
+    }
+  ]
+}
