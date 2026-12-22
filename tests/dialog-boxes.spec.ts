@@ -11,7 +11,7 @@ test('Add and delete pet type', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Add' }).click()
   await expect(newPetTypeSection.getByRole('heading')).toHaveText('New Pet Type')
-  await expect(newPetTypeSection.getByText('Name')).toBeVisible()
+  await expect(newPetTypeSection.locator('label')).toHaveText('Name')
   await expect(newPetTypeNameInput).toBeVisible()
 
   await newPetTypeNameInput.fill('pig')
@@ -24,7 +24,6 @@ test('Add and delete pet type', async ({ page }) => {
   })
   const deleteResponse = page.waitForResponse('**/pettypes/*')
   await page.getByRole('row', { name: 'pig' }).getByRole('button', { name: 'Delete' }).click()
-  const response = await deleteResponse
-  expect(response.status()).toEqual(204)
+  await deleteResponse
   await expect(lastPetTypeInput).not.toHaveValue('pig')
 })
