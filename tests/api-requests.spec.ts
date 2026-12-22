@@ -51,10 +51,7 @@ test('Add and delete veterinarian', async ({ page, request }) => {
   const getVetsResponse = await request.get(`${petClinicApiUrl}/vets`)
   expect(getVetsResponse.status()).toEqual(200)
   const getVetsResponseJSON = await getVetsResponse.json()
-  const vetIds: number[] = []
-  for (const vet of getVetsResponseJSON) {
-    vetIds.push(vet.id)
-  }
+  const vetIds = getVetsResponseJSON.map(vet => vet.id)
   expect(vetIds).not.toContain(newVetId)
 })
 
@@ -72,12 +69,7 @@ test('New specialty is displayed', async ({ page, request }) => {
   const getSpecialtiesResponse = await request.get(`${petClinicApiUrl}/specialties`)
   expect(getSpecialtiesResponse.status()).toEqual(200)
   const getSpecialtiesResponseJSON = await getSpecialtiesResponse.json()
-  let surgerySpecialty
-  for (const specialty of getSpecialtiesResponseJSON) {
-    if (specialty.name === 'surgery') {
-      surgerySpecialty = specialty
-    }
-  }
+  const surgerySpecialty = getSpecialtiesResponseJSON.find(specialty => specialty.name === 'surgery')
 
   const createNewVetResponse = await request.post(`${petClinicApiUrl}/vets`, {
     data: { firstName: 'Elias', lastName: 'Brandt', specialties: [surgerySpecialty] }
