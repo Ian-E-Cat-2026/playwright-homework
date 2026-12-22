@@ -8,16 +8,15 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('Validate selected pet types from the list', async ({ page }) => {
-  const ownerField = page.locator('#owner_name')
   const typeField = page.locator('#type1')
   const typeDropdown = page.getByRole('combobox', { name: 'Type' })
 
   await page.getByRole('link', { name: 'George Franklin' }).click()
-  await expect(page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Name' }) }).getByRole('cell')).toHaveText('George Franklin')
+  await expect(page.locator('.ownerFullName')).toHaveText('George Franklin')
 
   await page.locator('app-pet-list', { hasText: 'Leo' }).getByRole('button', { name: 'Edit Pet' }).click()
   await expect(page.getByRole('heading')).toHaveText('Pet')
-  await expect(ownerField).toHaveValue('George Franklin')
+  await expect(page.locator('#owner_name')).toHaveValue('George Franklin')
   await expect(typeField).toHaveValue('cat')
 
   const petTypes = await typeDropdown.locator('option').allTextContents()
@@ -30,11 +29,11 @@ test('Validate selected pet types from the list', async ({ page }) => {
 test('Validate the pet type update', async ({ page }) => {
   const typeField = page.locator('#type1')
   const typeDropdown = page.getByRole('combobox', { name: 'Type' })
-  const rosyPet = page.locator('app-pet-list', { hasText: 'Rosy' })
-  const rosyPetType = rosyPet.locator('dt:text-is("Type") + dd')
+  const rosyPetSection = page.locator('app-pet-list', { hasText: 'Rosy' })
+  const rosyPetType = rosyPetSection.locator('dt:text-is("Type") + dd')
 
   await page.getByRole('link', { name: 'Eduardo Rodriquez' }).click()
-  await rosyPet.getByRole('button', { name: 'Edit Pet' }).click()
+  await rosyPetSection.getByRole('button', { name: 'Edit Pet' }).click()
   await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Rosy')
   await expect(typeField).toHaveValue('dog')
   await typeDropdown.selectOption('bird')
@@ -43,7 +42,7 @@ test('Validate the pet type update', async ({ page }) => {
   await page.getByRole('button', { name: 'Update Pet' }).click()
   await expect(rosyPetType).toHaveText('bird')
 
-  await rosyPet.getByRole('button', { name: 'Edit Pet' }).click()
+  await rosyPetSection.getByRole('button', { name: 'Edit Pet' }).click()
   await expect(typeField).toHaveValue('bird')
   await typeDropdown.selectOption('dog')
   await expect(typeField).toHaveValue('dog')
