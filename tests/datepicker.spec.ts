@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 
-async function selectPastDateInCalendar(page: Page, date: Date) {
-  const expectedMonthAndYear = `${date.getMonth() + 1} ${date.getFullYear()}`
+async function selectDateInCalendar(page: Page, date: Date) {
+  const expectedMonthAndYear = `${date.toLocaleString('En-US', { month: '2-digit' })} ${date.getFullYear()}`
   const monthAndYearButton = page.getByRole('button', { name: 'Choose month and year' })
 
   await page.getByRole('button', { name: 'Open calendar' }).click()
@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }) => {
 
 test('Select the desired date in the calendar', async ({ page }) => {
   const petNameInput = page.locator('#name')
-  const petNameIcon = petNameInput.locator('..').locator('span')
+  const petNameIcon = page.locator('#name + span')
   const birthDateInput = page.locator('[name="birthDate"]')
   const tomPet = page.locator('app-pet-list', { hasText: 'Tom' })
 
@@ -73,14 +73,14 @@ test('Select the dates of visits and validate dates order.', async ({ page }) =>
   await expect(samanthaPetRow.getByRole('cell').first()).toHaveText('Samantha')
   await expect(samanthaPetRow.getByRole('cell').last()).toHaveText('Jean Coleman')
 
-  await selectPastDateInCalendar(page, todayVisitDate)
+  await selectDateInCalendar(page, todayVisitDate)
   await expect(visitDateInput).toHaveValue(formatDate(todayVisitDate, '/'))
   await visitDescriptionInput.fill('dermatologists visit')
   await page.getByRole('button', { name: 'Add Visit' }).click()
   await expect(topVisitDateCell).toHaveText(formatDate(todayVisitDate, '-'))
 
   await samanthaPet.getByRole('button', { name: 'Add Visit' }).click()
-  await selectPastDateInCalendar(page, fortyFiveDaysAgoVisitDate)
+  await selectDateInCalendar(page, fortyFiveDaysAgoVisitDate)
   await visitDescriptionInput.fill('massage therapy')
   await page.getByRole('button', { name: 'Add Visit' }).click()
 
