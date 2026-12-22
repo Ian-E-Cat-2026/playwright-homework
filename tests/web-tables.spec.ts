@@ -14,11 +14,9 @@ test('Validate the pet name city of the owner', async ({ page }) => {
 })
 
 test('Validate owners count of the Madison city', async ({ page }) => {
-  const madisonOwnerRows = page.getByRole('row', { name: 'Madison' })
-
   await page.getByRole('navigation').getByRole('button', { name: 'Owners' }).click()
   await page.getByRole('navigation').getByRole('link', { name: 'Search' }).click()
-  await expect(madisonOwnerRows).toHaveCount(4)
+  await expect(page.getByRole('row', { name: 'Madison' })).toHaveCount(4)
 })
 
 test('Validate search by Last Name', async ({ page }) => {
@@ -50,7 +48,7 @@ test('Validate phone number and pet name on the Owner Information page', async (
   const petName = (await ownerRow.getByRole('cell').last().textContent())!.trim()
   await ownerRow.getByRole('link').click()
 
-  await expect(page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Telephone' }) }).getByRole('cell')).toHaveText('6085552765')
+  await expect(page.getByRole('row', { name: 'Telephone' }).getByRole('cell')).toHaveText('6085552765')
   await expect(page.locator('app-pet-list').locator('dt:text-is("Name") + dd')).toHaveText(petName)
 })
 
@@ -103,7 +101,7 @@ test('Validate specialty lists', async ({ page }) => {
   await page.getByRole('button', { name: 'Add' }).click()
   await page.locator('#name').fill('oncology')
   await page.getByRole('button', { name: 'Save' }).click()
-  await expect(page.getByRole('row', { name: 'oncology' }).getByRole('textbox')).toHaveValue('oncology')
+  await expect(page.getByRole('table').getByRole('textbox').last()).toHaveValue('oncology')
 
   const specialtyListNames: string[] = []
   for (const specialtyInput of await page.getByRole('table').getByRole('textbox').all()) {
