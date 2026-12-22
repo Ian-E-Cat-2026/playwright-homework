@@ -32,7 +32,7 @@ test('Cancel pet type update', async ({ page }) => {
   await petTypeNameInput.fill('moose')
   await expect(petTypeNameInput).toHaveValue('moose')
   await page.getByRole('button', { name: 'Cancel' }).click()
-  await expect(page.getByRole('row', { name: 'dog' }).getByRole('textbox')).toHaveValue('dog')
+  await expect(page.getByRole('textbox').nth(1)).toHaveValue('dog')
 })
 
 test('Validation of Pet type name is required', async ({ page }) => {
@@ -41,7 +41,7 @@ test('Validation of Pet type name is required', async ({ page }) => {
   await page.getByRole('row', { name: 'lizard' }).getByRole('button', { name: 'Edit' }).click()
   await expect(petTypeNameInput).toHaveValue('lizard')
   await petTypeNameInput.clear()
-  await expect(page.getByText('Name is required')).toBeVisible()
+  await expect(page.locator('.help-block')).toHaveText('Name is required')
   await page.getByRole('button', { name: 'Update' }).click()
   await expect(page.getByRole('heading')).toHaveText('Edit Pet Type')
   await page.getByRole('button', { name: 'Cancel' }).click()
